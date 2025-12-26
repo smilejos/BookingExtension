@@ -1,0 +1,54 @@
+{
+  "manifest_version": 3,
+  "name": "Oikid Auto Scheduler",
+  "version": "1.0",
+  "permissions": [
+    "storage",
+    "scripting",
+    "activeTab",
+    "contextMenus"
+  ],
+  "host_permissions": [
+    "https://www.oikid.com/*"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "web_accessible_resources": [
+    {
+      "resources": ["intercept-injected.js"],
+      "matches": ["https://www.oikid.com/*"]
+    }
+  ],
+  "content_scripts": [
+    {
+      "matches": [
+        "https://www.oikid.com/*"
+      ],
+      "js": [
+        "booking-teacher.js"
+      ],
+      "run_at": "document_idle"
+    },{
+      "matches": ["https://www.oikid.com/*"],
+      "js": ["booking-times.js"],
+      "run_at": "document_idle"
+    },{
+      "matches": ["https://www.oikid.com/*"],
+      "js": ["intercept-booking.js"],
+      "run_at": "document_start"
+    },
+    {
+      "matches": [
+        "https://www.oikid.com/*"
+      ],
+      "js": [
+        "content.js",
+        "autoScheduler.js"
+      ],
+      "css": [
+        "css/highlight.css"
+      ]
+    }
+  ]
+}
